@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { GraduationCap, Info, Plus, SearchX } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { CheckCircle2, GraduationCap, Info, Plus, SearchX } from 'lucide-react'
 import Button from '../components/common/Button.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
 import Notice from '../components/common/Notice.jsx'
@@ -20,6 +20,19 @@ import './ScholarshipsPage.css'
 export default function ScholarshipsPage() {
   const { records, clearSamples } = useScholarships()
   const [query, setQuery] = useState(DEFAULT_QUERY)
+
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  // Confirmation shown after the create form redirects here with a new name.
+  const [savedName, setSavedName] = useState(location.state?.created ?? null)
+
+  useEffect(() => {
+    // Clear the one-off history state so a refresh does not repeat the message.
+    if (location.state?.created) {
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [location.state, location.pathname, navigate])
 
   const results = useMemo(() => applyQuery(records, query), [records, query])
 
@@ -46,6 +59,12 @@ export default function ScholarshipsPage() {
 
   return (
     <div className="scholarships">
+      {savedName && (
+        <Notice tone="success" icon={CheckCircle2} title="Scholarship saved">
+          “{savedName}” was added to your list.
+        </Notice>
+      )}
+
       {hasSamples && (
         <Notice
           tone="info"

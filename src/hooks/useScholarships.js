@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import {
   clearDemoRecords,
+  createScholarship,
   listScholarships,
 } from '../services/scholarshipService.js'
 
@@ -23,5 +24,15 @@ export function useScholarships() {
     refresh()
   }, [refresh])
 
-  return { records, refresh, clearSamples }
+  /** Validate and save a new record. Returns the service result unchanged. */
+  const addScholarship = useCallback(
+    (input) => {
+      const result = createScholarship(input)
+      if (result.ok) refresh()
+      return result
+    },
+    [refresh],
+  )
+
+  return { records, refresh, clearSamples, addScholarship }
 }
