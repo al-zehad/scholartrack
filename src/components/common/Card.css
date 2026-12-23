@@ -1,0 +1,50 @@
+/*
+ * Card: the standard surface container.
+ * A subtle border and shadow keep surfaces calm rather than heavy.
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) 0;
+}
+
+.card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.card__title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.card__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.card__actions {
+  flex-shrink: 0;
+}
+
+.card__body {
+  padding: var(--space-5);
+}
+
+/* When a header exists, avoid doubling the vertical padding. */
+.card__header + .card__body {
+  padding-top: var(--space-4);
+}
