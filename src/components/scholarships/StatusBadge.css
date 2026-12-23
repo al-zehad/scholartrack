@@ -1,0 +1,47 @@
+/*
+ * Status badge. Tones map to the feedback colours in tokens.css.
+ * A leading dot adds a second visual cue alongside the status text.
+ */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: var(--radius-full);
+}
+
+.status-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+}
+
+.status-badge--neutral {
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+}
+
+.status-badge--info {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.status-badge--warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+}
+
+.status-badge--success {
+  color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.status-badge--danger {
+  color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}

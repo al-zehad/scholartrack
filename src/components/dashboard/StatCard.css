@@ -1,0 +1,59 @@
+/*
+ * Stat card: a single summary figure. The number is the loudest element;
+ * label and hint stay quiet so the figure is scannable.
+ */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.stat-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.stat-card__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.stat-card__value {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---- Tones: subtle accent only, the figure stays dark for contrast ---- */
+.stat-card--primary .stat-card__icon {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.stat-card--warning .stat-card__icon {
+  color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+}
