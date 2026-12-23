@@ -1,0 +1,101 @@
+/*
+ * Filter toolbar: search + status + sort grouped together, with a footer row
+ * for the result count, removable filter chips, and a reset action.
+ */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.filters__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px 220px;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.filters__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.filters__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Push the reset action to the far right of the footer row. */
+.filters__footer > .btn {
+  margin-left: auto;
+}
+
+/* ---- Filter chip ---- */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-1) 2px var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.filter-chip__label {
+  white-space: nowrap;
+}
+
+.filter-chip__remove {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.filter-chip__remove:hover {
+  color: var(--color-text);
+  background-color: var(--color-border);
+}
+
+@media (max-width: 860px) {
+  .filters__controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Search spans the full width; status and sort share the next row. */
+  .filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters__controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters__footer > .btn {
+    margin-left: 0;
+  }
+}

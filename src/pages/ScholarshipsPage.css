@@ -1,0 +1,6 @@
+/* Scholarship list page: notice, filter toolbar and results stacked. */
+.scholarships {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}

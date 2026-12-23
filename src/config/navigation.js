@@ -17,7 +17,7 @@ export const NAV_ITEMS = [
     label: 'Scholarships',
     path: '/scholarships',
     icon: GraduationCap,
-    description: 'Search, filter and open the scholarships you are tracking.',
+    description: 'Search, filter and sort the scholarships you are tracking.',
   },
   {
     label: 'About',
