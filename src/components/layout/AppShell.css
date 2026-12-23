@@ -1,0 +1,50 @@
+/*
+ * Application shell layout.
+ * Desktop: a fixed-width sidebar next to a scrolling content column.
+ * Narrow screens: the sidebar becomes an off-canvas drawer (see Sidebar.css).
+ */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-shell__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  /* min-width: 0 stops wide content (e.g. tables) from stretching the layout. */
+  min-width: 0;
+}
+
+.app-shell__content {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-12);
+}
+
+@media (max-width: 640px) {
+  .app-shell__content {
+    padding: var(--space-5) var(--space-4) var(--space-10);
+  }
+}
+
+/* Keyboard-only escape hatch from the navigation to the page content. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 60;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

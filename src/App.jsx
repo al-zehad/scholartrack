@@ -1,14 +1,28 @@
-// Milestone 01 placeholder.
-// This intentionally renders only a confirmation message — the real
-// application shell and dashboard are built in later milestones.
+import { Route, Routes } from 'react-router-dom'
+import AppShell from './components/layout/AppShell.jsx'
+import AboutPage from './pages/AboutPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import OverviewPage from './pages/OverviewPage.jsx'
+import ScholarshipCreatePage from './pages/ScholarshipCreatePage.jsx'
+import ScholarshipsPage from './pages/ScholarshipsPage.jsx'
+
+/**
+ * Route table.
+ *
+ * AppShell is a layout route: it renders the persistent sidebar and header
+ * once, and each child route renders into its <Outlet />. Every page therefore
+ * shares the same chrome without repeating it.
+ */
 export default function App() {
   return (
-    <main className="app-placeholder">
-      <h1>ScholarTrack</h1>
-      <p>
-        Project foundation is ready. The application interface arrives in later
-        milestones.
-      </p>
-    </main>
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route index element={<OverviewPage />} />
+        <Route path="scholarships" element={<ScholarshipsPage />} />
+        <Route path="scholarships/new" element={<ScholarshipCreatePage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

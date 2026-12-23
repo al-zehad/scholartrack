@@ -1,0 +1,85 @@
+/*
+ * Top header: page title, optional context and the primary action.
+ * Sticky so the page title and "Add scholarship" stay reachable while scrolling.
+ * Uses a solid background rather than a blur, to keep the interface plain.
+ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--content-max-width);
+  min-height: 64px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-6);
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.app-header__titles {
+  min-width: 0;
+}
+
+.app-header__title {
+  font-size: var(--text-lg);
+}
+
+.app-header__description {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Hamburger: only shown once the sidebar becomes a drawer. */
+.app-header__nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.app-header__nav-toggle:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.app-header__action {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .app-header__nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header__inner {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* Keep the header compact: the sidebar footer already notes local storage. */
+  .app-header__description {
+    display: none;
+  }
+}

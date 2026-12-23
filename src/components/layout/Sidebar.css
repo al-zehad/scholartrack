@@ -1,0 +1,163 @@
+/*
+ * Sidebar: persistent on desktop, off-canvas drawer on narrow screens.
+ * The drawer is hidden with `visibility` (not just moved off-screen) so its
+ * links are not reachable by keyboard while closed.
+ */
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 264px;
+  flex-shrink: 0;
+  padding: var(--space-5) var(--space-4);
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+/* ---- Brand ---- */
+/* The brand is a link back to the dashboard, so it is styled like one. */
+.app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast);
+}
+
+.app-sidebar__brand:hover {
+  text-decoration: none;
+}
+
+.app-sidebar__brand:hover .app-sidebar__wordmark {
+  color: var(--color-primary);
+}
+
+.app-sidebar__brand:hover .app-sidebar__mark {
+  background-color: var(--color-primary-hover);
+}
+
+.app-sidebar__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.app-sidebar__wordmark {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  transition: color var(--transition-fast);
+}
+
+/* ---- Navigation ---- */
+.app-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 38px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.app-sidebar__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-muted);
+  text-decoration: none;
+}
+
+/* The active route is marked with colour and weight, not just colour alone. */
+.app-sidebar__link.is-active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.app-sidebar__icon {
+  flex-shrink: 0;
+}
+
+/* ---- Footer ---- */
+.app-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.app-sidebar__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.app-sidebar__version {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* The backdrop only exists for the mobile drawer. */
+.app-sidebar-backdrop {
+  display: none;
+}
+
+/* ---- Tablet / mobile: turn the sidebar into a drawer ---- */
+@media (max-width: 900px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    visibility: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-base),
+      visibility var(--transition-base);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .app-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background-color: rgba(15, 23, 42, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base),
+      visibility var(--transition-base);
+  }
+
+  .app-sidebar-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
