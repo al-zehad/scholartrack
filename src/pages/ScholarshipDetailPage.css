@@ -70,6 +70,12 @@
   gap: var(--space-3);
 }
 
+/* Status picker sits above the progress stepper inside the Progress card. */
+.sch-detail__status {
+  max-width: 320px;
+  margin-bottom: var(--space-5);
+}
+
 /* Labelled rows inside a card. */
 .sch-detail__list {
   display: flex;

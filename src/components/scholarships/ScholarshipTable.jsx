@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import StatusBadge from './StatusBadge.jsx'
+import StatusSelect from './StatusSelect.jsx'
 import {
   describeDeadline,
   formatDeadline,
@@ -15,9 +15,13 @@ import './ScholarshipTable.css'
  * semantic source of truth instead of two parallel layouts.
  *
  * The scholarship name links to the detail view — one explicit, unambiguous
- * target rather than making the whole row clickable.
+ * target rather than making the whole row clickable. The status cell is a
+ * compact picker so progress can be updated without leaving the list (FR-07).
+ *
+ * @param {object[]} records           Records to display.
+ * @param {Function} onStatusChange    (id, status) => void.
  */
-export default function ScholarshipTable({ records }) {
+export default function ScholarshipTable({ records, onStatusChange }) {
   return (
     <div className="sch-table-wrap">
       <table className="sch-table">
@@ -58,7 +62,13 @@ export default function ScholarshipTable({ records }) {
                 )}
               </td>
               <td data-label="Status">
-                <StatusBadge status={record.status} />
+                <StatusSelect
+                  status={record.status}
+                  label={`Status for ${record.name}`}
+                  onChange={(event) =>
+                    onStatusChange(record.id, event.target.value)
+                  }
+                />
               </td>
               <td data-label="Last updated" className="sch-table__muted">
                 {formatRelativeTime(record.updatedAt)}

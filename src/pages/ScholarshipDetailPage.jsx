@@ -14,7 +14,10 @@ import Card from '../components/common/Card.jsx'
 import ConfirmDialog from '../components/common/ConfirmDialog.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
 import Notice from '../components/common/Notice.jsx'
+import SelectField from '../components/common/SelectField.jsx'
 import StatusBadge from '../components/scholarships/StatusBadge.jsx'
+import StatusProgress from '../components/scholarships/StatusProgress.jsx'
+import { STATUSES } from '../config/statuses.js'
 import { useScholarships } from '../hooks/useScholarships.js'
 import {
   describeDeadline,
@@ -43,18 +46,30 @@ function orPlaceholder(value) {
 }
 
 /**
- * Detail route (FR-04, US-04): shows every stored field in a readable layout,
- * with edit and delete actions. The official link opens in a new tab with
- * safe rel attributes; delete asks for confirmation first.
+ * Detail route (FR-04, FR-07, US-04, US-05): shows every stored field in a
+ * readable layout, with edit and delete actions. Status can be changed here,
+ * with a progress stepper showing where the application stands. The official
+ * link opens in a new tab with safe rel attributes; delete asks for
+ * confirmation first.
  */
 export default function ScholarshipDetailPage() {
   const { id } = useParams()
-  const { records, deleteScholarship } = useScholarships()
+  const { records, updateStatus, deleteScholarship } = useScholarships()
   const navigate = useNavigate()
   const location = useLocation()
 
   const [confirmOpen, setConfirmOpen] = useState(false)
-  const [justSaved, setJustSaved] = useState(Boolean(location.state?.saved))
+  const [statusError, setStatusError] = useState(null)
+  const [flash, setFlash] = useState(() =>
+    location.state?.saved
+      ? {
+          tone: 'success',
+          icon: CheckCircle2,
+          title: 'Changes saved',
+          body: 'This record has been updated.',
+        }
+      : null,
+  )
 
   useEffect(() => {
     // Clear the one-off history state so a refresh does not repeat the message.
@@ -80,6 +95,24 @@ export default function ScholarshipDetailPage() {
     )
   }
 
+  const handleStatusChange = (event) => {
+    const next = event.target.value
+    const result = updateStatus(id, next)
+
+    if (!result.ok) {
+      setStatusError(result.errors?.status ?? 'That status could not be saved.')
+      return
+    }
+
+    setStatusError(null)
+    setFlash({
+      tone: 'success',
+      icon: CheckCircle2,
+      title: 'Status updated',
+      body: `“${record.name}” is now ${next}.`,
+    })
+  }
+
   const handleDelete = () => {
     const result = deleteScholarship(id)
     setConfirmOpen(false)
@@ -92,9 +125,9 @@ export default function ScholarshipDetailPage() {
 
   return (
     <div className="sch-detail">
-      {justSaved && (
-        <Notice tone="success" icon={CheckCircle2} title="Changes saved">
-          This record has been updated.
+      {flash && (
+        <Notice tone={flash.tone} icon={flash.icon} title={flash.title}>
+          {flash.body}
         </Notice>
       )}
 
@@ -151,6 +184,27 @@ export default function ScholarshipDetailPage() {
           </Button>
         </div>
       </header>
+
+      <Card
+        title="Progress"
+        description="Where this application stands, and what comes next."
+      >
+        <SelectField
+          className="sch-detail__status"
+          label="Status"
+          value={record.status}
+          onChange={handleStatusChange}
+          error={statusError ?? undefined}
+          hint="Saving happens straight away."
+        >
+          {STATUSES.map((status) => (
+            <option key={status} value={status}>
+              {status}
+            </option>
+          ))}
+        </SelectField>
+        <StatusProgress status={record.status} />
+      </Card>
 
       <Card
         title="Funding and eligibility"

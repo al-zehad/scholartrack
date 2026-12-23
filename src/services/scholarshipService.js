@@ -1,4 +1,5 @@
 import { buildDemoRecords } from '../data/demoScholarships.js'
+import { STATUSES } from '../config/statuses.js'
 import { validateScholarshipInput } from '../utils/scholarshipValidation.js'
 
 /**
@@ -85,6 +86,38 @@ export function updateScholarship(id, input) {
   const updated = {
     ...existing,
     ...value,
+    updatedAt: new Date().toISOString(),
+  }
+
+  records = records.map((record) => (record.id === id ? updated : record))
+  return { ok: true, record: updated }
+}
+
+/**
+ * Change only a record's status (FR-07).
+ *
+ * Kept separate from `updateScholarship` so a status change never re-validates
+ * or rewrites the other fields. The value is checked against the defined status
+ * list here, so only valid statuses can ever be stored (US-05).
+ *
+ * @returns {{ ok: true, record: object }
+ *   | { ok: false, errors: { status: string } }
+ *   | { ok: false, notFound: true }}
+ */
+export function setScholarshipStatus(id, status) {
+  const existing = getScholarshipById(id)
+  if (!existing) return { ok: false, notFound: true }
+
+  if (!STATUSES.includes(status)) {
+    return { ok: false, errors: { status: 'Choose one of the listed statuses.' } }
+  }
+
+  // Nothing to do — avoid bumping `updatedAt` for a no-op.
+  if (existing.status === status) return { ok: true, record: existing }
+
+  const updated = {
+    ...existing,
+    status,
     updatedAt: new Date().toISOString(),
   }
 

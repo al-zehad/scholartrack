@@ -1,0 +1,60 @@
+/*
+ * Compact status picker used in list rows.
+ * Tones reuse the StatusBadge palette so the list reads consistently, while
+ * the option text stays the primary signal.
+ */
+.status-select {
+  display: inline-flex;
+}
+
+.status-select__control {
+  max-width: 100%;
+  padding: 2px var(--space-6) 2px var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  /* Native arrow removed; a small chevron is drawn instead. */
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-2) center;
+}
+
+.status-select__control:hover {
+  border-color: var(--color-border-strong);
+}
+
+.status-select__control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.status-select__control--neutral {
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-muted);
+}
+
+.status-select__control--info {
+  color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+}
+
+.status-select__control--warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+}
+
+.status-select__control--success {
+  color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+.status-select__control--danger {
+  color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}

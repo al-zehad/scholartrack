@@ -18,18 +18,31 @@ import './ScholarshipsPage.css'
  *  - no search matches  → offer to reset the filters (US-03).
  */
 export default function ScholarshipsPage() {
-  const { records, clearSamples } = useScholarships()
+  const { records, clearSamples, updateStatus } = useScholarships()
   const [query, setQuery] = useState(DEFAULT_QUERY)
 
   const location = useLocation()
   const navigate = useNavigate()
 
-  // One-off confirmation after the create form or the detail page redirects
-  // here (a saved or deleted record).
+  // One-off confirmation after a redirect or an inline status change.
   const [flash, setFlash] = useState(() => {
     const state = location.state
-    if (state?.created) return { type: 'created', name: state.created }
-    if (state?.deleted) return { type: 'deleted', name: state.deleted }
+    if (state?.created) {
+      return {
+        tone: 'success',
+        icon: CheckCircle2,
+        title: 'Scholarship saved',
+        body: `“${state.created}” was added to your list.`,
+      }
+    }
+    if (state?.deleted) {
+      return {
+        tone: 'info',
+        icon: Trash2,
+        title: 'Scholarship deleted',
+        body: `“${state.deleted}” was removed.`,
+      }
+    }
     return null
   })
 
@@ -44,6 +57,19 @@ export default function ScholarshipsPage() {
 
   const updateQuery = (patch) => setQuery((prev) => ({ ...prev, ...patch }))
   const resetQuery = () => setQuery(DEFAULT_QUERY)
+
+  const handleStatusChange = (id, status) => {
+    const result = updateStatus(id, status)
+    if (!result.ok) return
+
+    const name = result.record.name
+    setFlash({
+      tone: 'success',
+      icon: CheckCircle2,
+      title: 'Status updated',
+      body: `“${name}” is now ${status}.`,
+    })
+  }
 
   // Empty workspace: nothing to search or filter yet.
   if (records.length === 0) {
@@ -66,18 +92,8 @@ export default function ScholarshipsPage() {
   return (
     <div className="scholarships">
       {flash && (
-        <Notice
-          tone={flash.type === 'created' ? 'success' : 'info'}
-          icon={flash.type === 'created' ? CheckCircle2 : Trash2}
-          title={
-            flash.type === 'created'
-              ? 'Scholarship saved'
-              : 'Scholarship deleted'
-          }
-        >
-          {flash.type === 'created'
-            ? `“${flash.name}” was added to your list.`
-            : `“${flash.name}” was removed.`}
+        <Notice tone={flash.tone} icon={flash.icon} title={flash.title}>
+          {flash.body}
         </Notice>
       )}
 
@@ -117,7 +133,10 @@ export default function ScholarshipsPage() {
           }
         />
       ) : (
-        <ScholarshipTable records={results} />
+        <ScholarshipTable
+          records={results}
+          onStatusChange={handleStatusChange}
+        />
       )}
     </div>
   )

@@ -4,6 +4,7 @@ import {
   createScholarship,
   deleteScholarship,
   listScholarships,
+  setScholarshipStatus,
   updateScholarship,
 } from '../services/scholarshipService.js'
 
@@ -46,6 +47,16 @@ export function useScholarships() {
     [refresh],
   )
 
+  /** Change only a record's status (FR-07). Returns the service result. */
+  const changeStatus = useCallback(
+    (id, status) => {
+      const result = setScholarshipStatus(id, status)
+      if (result.ok) refresh()
+      return result
+    },
+    [refresh],
+  )
+
   /** Delete a record. Returns the service result unchanged. */
   const removeScholarship = useCallback(
     (id) => {
@@ -62,6 +73,7 @@ export function useScholarships() {
     clearSamples,
     addScholarship,
     updateScholarship: editScholarship,
+    updateStatus: changeStatus,
     deleteScholarship: removeScholarship,
   }
 }
