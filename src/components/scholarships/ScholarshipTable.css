@@ -53,6 +53,20 @@
 
 .sch-table__name {
   display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sch-table__name:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sch-table__name:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .sch-table__institution {

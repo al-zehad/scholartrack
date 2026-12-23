@@ -4,6 +4,8 @@ import AboutPage from './pages/AboutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import OverviewPage from './pages/OverviewPage.jsx'
 import ScholarshipCreatePage from './pages/ScholarshipCreatePage.jsx'
+import ScholarshipDetailPage from './pages/ScholarshipDetailPage.jsx'
+import ScholarshipEditPage from './pages/ScholarshipEditPage.jsx'
 import ScholarshipsPage from './pages/ScholarshipsPage.jsx'
 
 /**
@@ -20,6 +22,8 @@ export default function App() {
         <Route index element={<OverviewPage />} />
         <Route path="scholarships" element={<ScholarshipsPage />} />
         <Route path="scholarships/new" element={<ScholarshipCreatePage />} />
+        <Route path="scholarships/:id" element={<ScholarshipDetailPage />} />
+        <Route path="scholarships/:id/edit" element={<ScholarshipEditPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

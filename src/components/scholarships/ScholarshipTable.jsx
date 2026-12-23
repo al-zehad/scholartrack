@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import StatusBadge from './StatusBadge.jsx'
 import {
   describeDeadline,
@@ -13,8 +14,8 @@ import './ScholarshipTable.css'
  * (driven by CSS and the `data-label` attributes), so there is a single,
  * semantic source of truth instead of two parallel layouts.
  *
- * Rows are not interactive yet: the detail view arrives in a later milestone,
- * and the guidance is to avoid ambiguous or dead click targets.
+ * The scholarship name links to the detail view — one explicit, unambiguous
+ * target rather than making the whole row clickable.
  */
 export default function ScholarshipTable({ records }) {
   return (
@@ -33,7 +34,12 @@ export default function ScholarshipTable({ records }) {
           {records.map((record) => (
             <tr key={record.id}>
               <th scope="row" className="sch-table__name-cell">
-                <span className="sch-table__name">{record.name}</span>
+                <Link
+                  className="sch-table__name"
+                  to={`/scholarships/${record.id}`}
+                >
+                  {record.name}
+                </Link>
                 <span className="sch-table__institution">
                   {record.institution}
                   {record.country ? ` · ${record.country}` : ''}

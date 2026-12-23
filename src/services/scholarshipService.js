@@ -33,6 +33,11 @@ export function listScholarships() {
   )
 }
 
+/** A single record by id, or null when it does not exist. */
+export function getScholarshipById(id) {
+  return records.find((record) => record.id === id) ?? null
+}
+
 /**
  * Create a record from raw form values.
  *
@@ -57,6 +62,46 @@ export function createScholarship(input) {
 
   records = [record, ...records]
   return { ok: true, record }
+}
+
+/**
+ * Update an existing record's fields.
+ *
+ * Uses the same validation as create so the rules cannot drift. The record's
+ * `id`, `createdAt` and `isDemo` are preserved and only `updatedAt` moves, so
+ * editing never creates a duplicate (FR-05).
+ *
+ * @returns {{ ok: true, record: object }
+ *   | { ok: false, errors: Record<string,string> }
+ *   | { ok: false, notFound: true }}
+ */
+export function updateScholarship(id, input) {
+  const existing = getScholarshipById(id)
+  if (!existing) return { ok: false, notFound: true }
+
+  const { valid, errors, value } = validateScholarshipInput(input)
+  if (!valid) return { ok: false, errors }
+
+  const updated = {
+    ...existing,
+    ...value,
+    updatedAt: new Date().toISOString(),
+  }
+
+  records = records.map((record) => (record.id === id ? updated : record))
+  return { ok: true, record: updated }
+}
+
+/**
+ * Remove a record by id.
+ * @returns {{ ok: true } | { ok: false, notFound: true }}
+ */
+export function deleteScholarship(id) {
+  if (!records.some((record) => record.id === id)) {
+    return { ok: false, notFound: true }
+  }
+  records = records.filter((record) => record.id !== id)
+  return { ok: true }
 }
 
 /** Remove the sample records, leaving only records the user created. */

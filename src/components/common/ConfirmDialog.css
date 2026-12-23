@@ -1,0 +1,40 @@
+/*
+ * Confirmation dialog. Styled to match the card surface, with a slightly
+ * stronger shadow because it sits above the page.
+ */
+.confirm-dialog {
+  width: min(420px, calc(100vw - var(--space-8)));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+.confirm-dialog__panel {
+  padding: var(--space-5);
+}
+
+.confirm-dialog__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.confirm-dialog__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

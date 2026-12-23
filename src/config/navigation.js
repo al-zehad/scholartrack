@@ -37,12 +37,30 @@ const EXTRA_PAGE_META = {
   },
 }
 
+/** Dynamic routes that need a title but no navigation entry. */
+const EDIT_PATTERN = /^\/scholarships\/[^/]+\/edit$/
+const DETAIL_PATTERN = /^\/scholarships\/[^/]+$/
+
 /**
  * Resolve the header title and description for the current path.
  * Nav routes reuse their sidebar label so the two never drift apart.
  */
 export function getPageMeta(pathname) {
   if (EXTRA_PAGE_META[pathname]) return EXTRA_PAGE_META[pathname]
+
+  if (EDIT_PATTERN.test(pathname)) {
+    return {
+      title: 'Edit scholarship',
+      description: 'Update the details of this record.',
+    }
+  }
+
+  if (DETAIL_PATTERN.test(pathname)) {
+    return {
+      title: 'Scholarship details',
+      description: 'Everything you have recorded about this opportunity.',
+    }
+  }
 
   const navItem = NAV_ITEMS.find((item) =>
     item.end ? pathname === item.path : pathname.startsWith(item.path),

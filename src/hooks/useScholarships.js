@@ -2,7 +2,9 @@ import { useCallback, useState } from 'react'
 import {
   clearDemoRecords,
   createScholarship,
+  deleteScholarship,
   listScholarships,
+  updateScholarship,
 } from '../services/scholarshipService.js'
 
 /**
@@ -34,5 +36,32 @@ export function useScholarships() {
     [refresh],
   )
 
-  return { records, refresh, clearSamples, addScholarship }
+  /** Update an existing record. Returns the service result unchanged. */
+  const editScholarship = useCallback(
+    (id, input) => {
+      const result = updateScholarship(id, input)
+      if (result.ok) refresh()
+      return result
+    },
+    [refresh],
+  )
+
+  /** Delete a record. Returns the service result unchanged. */
+  const removeScholarship = useCallback(
+    (id) => {
+      const result = deleteScholarship(id)
+      if (result.ok) refresh()
+      return result
+    },
+    [refresh],
+  )
+
+  return {
+    records,
+    refresh,
+    clearSamples,
+    addScholarship,
+    updateScholarship: editScholarship,
+    deleteScholarship: removeScholarship,
+  }
 }

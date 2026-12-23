@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { CheckCircle2, GraduationCap, Info, Plus, SearchX } from 'lucide-react'
+import { CheckCircle2, GraduationCap, Info, Plus, SearchX, Trash2 } from 'lucide-react'
 import Button from '../components/common/Button.jsx'
 import EmptyState from '../components/common/EmptyState.jsx'
 import Notice from '../components/common/Notice.jsx'
@@ -24,12 +24,18 @@ export default function ScholarshipsPage() {
   const location = useLocation()
   const navigate = useNavigate()
 
-  // Confirmation shown after the create form redirects here with a new name.
-  const [savedName, setSavedName] = useState(location.state?.created ?? null)
+  // One-off confirmation after the create form or the detail page redirects
+  // here (a saved or deleted record).
+  const [flash, setFlash] = useState(() => {
+    const state = location.state
+    if (state?.created) return { type: 'created', name: state.created }
+    if (state?.deleted) return { type: 'deleted', name: state.deleted }
+    return null
+  })
 
   useEffect(() => {
     // Clear the one-off history state so a refresh does not repeat the message.
-    if (location.state?.created) {
+    if (location.state?.created || location.state?.deleted) {
       navigate(location.pathname, { replace: true, state: null })
     }
   }, [location.state, location.pathname, navigate])
@@ -59,9 +65,19 @@ export default function ScholarshipsPage() {
 
   return (
     <div className="scholarships">
-      {savedName && (
-        <Notice tone="success" icon={CheckCircle2} title="Scholarship saved">
-          “{savedName}” was added to your list.
+      {flash && (
+        <Notice
+          tone={flash.type === 'created' ? 'success' : 'info'}
+          icon={flash.type === 'created' ? CheckCircle2 : Trash2}
+          title={
+            flash.type === 'created'
+              ? 'Scholarship saved'
+              : 'Scholarship deleted'
+          }
+        >
+          {flash.type === 'created'
+            ? `“${flash.name}” was added to your list.`
+            : `“${flash.name}” was removed.`}
         </Notice>
       )}
 
