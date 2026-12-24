@@ -1,0 +1,4 @@
+/* App-wide storage notice, sitting above the routed page content. */
+.storage-notice {
+  margin-bottom: var(--space-6);
+}

@@ -1,10 +1,12 @@
-import { useCallback, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import {
   clearDemoRecords,
   createScholarship,
   deleteScholarship,
-  listScholarships,
+  getSnapshot,
+  resetStorage,
   setScholarshipStatus,
+  subscribe,
   updateScholarship,
 } from '../services/scholarshipService.js'
 
@@ -12,68 +14,27 @@ import {
  * Loads scholarship records and exposes actions to the UI.
  *
  * Pages use this hook instead of talking to the service or storage directly.
- * That keeps the components focused on presentation and gives a single place
- * to change how data is loaded later.
+ * The service holds the records and notifies subscribers whenever they change,
+ * so every component calling this hook stays in sync — including the always-on
+ * storage notice in the app shell (M09).
+ *
+ * Actions return the service result unchanged so callers can react to
+ * validation errors, exactly as before.
  */
 export function useScholarships() {
-  const [records, setRecords] = useState(() => listScholarships())
-
-  const refresh = useCallback(() => {
-    setRecords(listScholarships())
-  }, [])
-
-  const clearSamples = useCallback(() => {
-    clearDemoRecords()
-    refresh()
-  }, [refresh])
-
-  /** Validate and save a new record. Returns the service result unchanged. */
-  const addScholarship = useCallback(
-    (input) => {
-      const result = createScholarship(input)
-      if (result.ok) refresh()
-      return result
-    },
-    [refresh],
-  )
-
-  /** Update an existing record. Returns the service result unchanged. */
-  const editScholarship = useCallback(
-    (id, input) => {
-      const result = updateScholarship(id, input)
-      if (result.ok) refresh()
-      return result
-    },
-    [refresh],
-  )
-
-  /** Change only a record's status (FR-07). Returns the service result. */
-  const changeStatus = useCallback(
-    (id, status) => {
-      const result = setScholarshipStatus(id, status)
-      if (result.ok) refresh()
-      return result
-    },
-    [refresh],
-  )
-
-  /** Delete a record. Returns the service result unchanged. */
-  const removeScholarship = useCallback(
-    (id) => {
-      const result = deleteScholarship(id)
-      if (result.ok) refresh()
-      return result
-    },
-    [refresh],
+  const { records, storageStatus } = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
   )
 
   return {
     records,
-    refresh,
-    clearSamples,
-    addScholarship,
-    updateScholarship: editScholarship,
-    updateStatus: changeStatus,
-    deleteScholarship: removeScholarship,
+    storageStatus,
+    clearSamples: clearDemoRecords,
+    resetStorage,
+    addScholarship: createScholarship,
+    updateScholarship,
+    updateStatus: setScholarshipStatus,
+    deleteScholarship,
   }
 }

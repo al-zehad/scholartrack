@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Sidebar from './Sidebar.jsx'
+import StorageNotice from './StorageNotice.jsx'
 import './AppShell.css'
 
 const NAV_ID = 'app-sidebar'
@@ -49,6 +50,7 @@ export default function AppShell() {
       <div className="app-shell__body">
         <Header onOpenNav={() => setIsNavOpen(true)} />
         <main className="app-shell__content" id={MAIN_ID}>
+          <StorageNotice />
           <Outlet />
         </main>
       </div>
