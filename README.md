@@ -1,39 +1,98 @@
-# ScholarTrack — Frontend MVP
+# ScholarTrack
 
-ScholarTrack is a personal scholarship application tracker. Version 1 is a single-user, frontend-only React application. It helps a student collect scholarship opportunities, organize application work, monitor deadlines, and track outcomes.
+ScholarTrack is a personal scholarship application tracker built with React and Vite. It is a frontend-only MVP for one user, with records stored in the browser's `localStorage`.
 
-## Product boundaries
+## Features
 
-- No backend, authentication, multi-user support, payment, or external scholarship API in Version 1.
-- Persist user-created data in browser `localStorage`.
-- Use clearly labelled demo records. Demo records are examples, not verified live scholarship opportunities.
-- Keep persistence behind service modules so a future backend can replace local storage without rewriting UI components.
+- Dashboard with tracked, in-progress, submitted, and upcoming deadline counts
+- Search, status filtering, and deadline/name sorting
+- Create, view, edit, and delete scholarship records
+- Application status updates and progress presentation
+- Form validation and clear save/delete feedback
+- Browser storage persistence and recovery for malformed or unavailable storage
+- Clearly labelled demo records
+- Responsive desktop and mobile layouts
+- Keyboard-friendly navigation and accessible form/dialog patterns
 
-## Start the project
+## Tech stack
 
-Use Node.js 20.19+ or 22.12+ and npm.
+- React 18
+- Vite 6
+- React Router 7
+- Lucide React
+- Vitest 5
+- Plain JavaScript and CSS
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+## Local development
 
 ```powershell
-npm create vite@latest scholartrack -- --template react
-cd scholartrack
 npm install
 npm run dev
 ```
 
-If the agent creates the project itself, do not run the initialization command again. Follow the agent's setup instructions.
+Open the local URL printed by Vite, normally `http://localhost:5173/`.
 
-## Read first
+## Verification
 
-1. `docs/PRD.md`
-2. `docs/SRS.md`
-3. `docs/UI_UX_SPECIFICATION.md`
-4. `docs/TECHNICAL_ARCHITECTURE.md`
-5. `docs/DATA_MODEL.md`
-6. `docs/USER_STORIES.md`
-7. `docs/TESTING_PLAN.md`
-8. `docs/DEVELOPMENT_ROADMAP.md`
-9. `agent/AGENT_INSTRUCTIONS.md`
+```powershell
+npm test
+npm run build
+npm run preview
+```
 
-## Important development rule
+The unit suite covers validation, search/filter/sort behavior, storage handling, and scholarship CRUD/status operations. The production build is generated in `dist/`.
 
-Build incrementally. Complete one milestone, run the app, test it, inspect the changes, and only then commit. Commit history must reflect real work actually completed. Do not manufacture activity, backdate commits, or claim features that do not work.
+## Data and privacy
+
+ScholarTrack does not have accounts, a backend, analytics, or cloud synchronization. Records remain in the current browser profile and are not encrypted or backed up by the app.
+
+- Demo records are illustrative and are clearly labelled.
+- Clearing browser site data removes saved records.
+- Malformed stored data is left untouched and can only be reset with confirmation.
+- Private browsing or blocked site storage may prevent persistence.
+
+## Deployment
+
+The app is deployable as a static Vite site. A Vercel configuration is included for React Router paths.
+
+1. Import the repository in Vercel.
+2. Use `npm run build` as the build command.
+3. Use `dist` as the output directory.
+4. Deploy the project.
+
+The build can also be deployed to any static host that serves `index.html` for application routes.
+
+## Screenshots
+
+### Overview — desktop
+
+![ScholarTrack overview](docs/screenshots/overview-desktop.png)
+
+### Scholarships — desktop
+
+![ScholarTrack scholarship list](docs/screenshots/scholarships-desktop.png)
+
+### Create form — mobile
+
+![ScholarTrack create form on mobile](docs/screenshots/create-mobile.png)
+
+### Detail view — mobile
+
+![ScholarTrack detail view on mobile](docs/screenshots/detail-mobile.png)
+
+## Project documentation
+
+- `docs/PRD.md`
+- `docs/SRS.md`
+- `docs/UI_UX_SPECIFICATION.md`
+- `docs/TECHNICAL_ARCHITECTURE.md`
+- `docs/DATA_MODEL.md`
+- `docs/USER_STORIES.md`
+- `docs/TESTING_PLAN.md`
+- `docs/DEVELOPMENT_ROADMAP.md`
+- `agent/AGENT_INSTRUCTIONS.md`
