@@ -12,6 +12,7 @@ ScholarTrack is a personal scholarship application tracker built with React and 
 - Browser storage persistence and recovery for malformed or unavailable storage
 - Clearly labelled demo records
 - Responsive desktop and mobile layouts
+- Persistent light and dark themes, respecting system preference on first visit
 - Keyboard-friendly navigation and accessible form/dialog patterns
 
 ## Tech stack
