@@ -75,11 +75,16 @@
 
 @media (max-width: 640px) {
   .app-header__inner {
+    flex-wrap: wrap;
     padding: var(--space-3) var(--space-4);
   }
 
   /* Keep the header compact: the sidebar footer already notes local storage. */
   .app-header__description {
     display: none;
+  }
+
+  .app-header__action {
+    width: 100%;
   }
 }

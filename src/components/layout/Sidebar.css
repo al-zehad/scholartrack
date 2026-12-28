@@ -135,13 +135,17 @@
     transform: translateX(-100%);
     visibility: hidden;
     box-shadow: var(--shadow-md);
+    /* Slide out of view, then hide once the slide has finished. */
     transition: transform var(--transition-base),
-      visibility var(--transition-base);
+      visibility 0s linear var(--transition-base);
   }
 
   .app-sidebar.is-open {
     transform: translateX(0);
     visibility: visible;
+    /* Become visible straight away rather than easing visibility in, so the
+       drawer's links can take focus the moment it opens. */
+    transition: transform var(--transition-base), visibility 0s linear 0s;
   }
 
   .app-sidebar-backdrop {

@@ -187,6 +187,7 @@ export default function ScholarshipDetailPage() {
 
       <Card
         title="Progress"
+        titleLevel={3}
         description="Where this application stands, and what comes next."
       >
         <SelectField
@@ -208,6 +209,7 @@ export default function ScholarshipDetailPage() {
 
       <Card
         title="Funding and eligibility"
+        titleLevel={3}
         description="What this scholarship offers and who can apply."
       >
         <dl className="sch-detail__list">
@@ -233,6 +235,7 @@ export default function ScholarshipDetailPage() {
 
       <Card
         title="Your tracking"
+        titleLevel={3}
         description="What you still need to do, and any personal notes."
       >
         <dl className="sch-detail__list">
@@ -241,7 +244,7 @@ export default function ScholarshipDetailPage() {
         </dl>
       </Card>
 
-      <Card title="Record">
+      <Card title="Record" titleLevel={3}>
         <dl className="sch-detail__list">
           <Field label="Official link">
             {record.officialUrl ? (

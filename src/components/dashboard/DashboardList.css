@@ -73,8 +73,11 @@
 }
 
 @media (max-width: 560px) {
+  /* Stacked rows. The items stretch to the full width rather than shrinking to
+     fit their content, so the truncated name/institution stay inside the card
+     instead of overflowing the page. */
   .dash-list__item {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
     gap: var(--space-2);
   }

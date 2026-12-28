@@ -10,8 +10,10 @@ import './Sidebar.css'
  * @param {boolean} isOpen   Drawer state (only meaningful below 900px).
  * @param {Function} onNavigate  Called when a link is followed, to close the drawer.
  * @param {Function} onClose     Called when the backdrop is clicked.
+ * @param {object} sidebarRef    Ref to the <aside>, so focus can be moved into
+ *                               the drawer when it opens.
  */
-export default function Sidebar({ id, isOpen, onNavigate, onClose }) {
+export default function Sidebar({ id, isOpen, onNavigate, onClose, sidebarRef }) {
   return (
     <>
       <div
@@ -20,7 +22,11 @@ export default function Sidebar({ id, isOpen, onNavigate, onClose }) {
         aria-hidden="true"
       />
 
-      <aside id={id} className={`app-sidebar${isOpen ? ' is-open' : ''}`}>
+      <aside
+        id={id}
+        ref={sidebarRef}
+        className={`app-sidebar${isOpen ? ' is-open' : ''}`}
+      >
         <Link
           to="/"
           onClick={onNavigate}
