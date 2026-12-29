@@ -2,6 +2,8 @@
 
 ScholarTrack is a personal scholarship application tracker built with React and Vite. It is a frontend-only MVP for one user, with records stored in the browser's `localStorage`.
 
+**Live demo:** https://al-zehad.github.io/scholartrack/
+
 ## Features
 
 - Dashboard with tracked, in-progress, submitted, and upcoming deadline counts
